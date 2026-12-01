@@ -1,20 +1,51 @@
 {% extends "public_base.html" %}
 {% block title %}{{ app_name }} — Scheduling made simple{% endblock %}
+{% block head %}
+<style>
+  .lp-nav { display: flex; align-items: center; justify-content: space-between; max-width: 980px; margin: 0 auto; padding: 20px 18px 0; }
+  .lp-hero { max-width: 920px; margin: 0 auto; padding: 56px 18px 28px; text-align: center; }
+  .lp-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: .8rem; font-weight: 600; margin-bottom: 18px; }
+  .lp-hero h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); letter-spacing: -.03em; max-width: 680px; margin: 0 auto 16px; line-height: 1.12; }
+  .lp-hero p.lead { font-size: 1.08rem; max-width: 580px; margin: 0 auto 28px; color: var(--muted); }
+  .lp-feat { padding: 22px; text-align: left; }
+  .lp-ico { width: 36px; height: 36px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; margin-bottom: 14px; }
+  .lp-ico svg { width: 18px; height: 18px; }
+</style>
+{% endblock %}
 {% block content %}
-<div class="public-wrap" style="max-width:880px;text-align:center;padding-top:60px">
-  <div class="brand" style="justify-content:center;font-size:1.3rem"><span class="brand-mark">A</span> {{ app_name }}</div>
-  <h1 style="font-size:2.4rem;margin-top:20px">Share one link. Let people pick a time.</h1>
-  <p class="muted" style="font-size:1.1rem;max-width:620px;margin:0 auto 28px">
+<header class="lp-nav">
+  <a class="brand" style="padding:0" href="/"><span class="brand-mark">A</span> {{ app_name }}</a>
+  <div class="row">
+    <a class="btn btn-ghost" href="/login">Log in</a>
+    <a class="btn btn-primary" href="/signup">Get started free</a>
+  </div>
+</header>
+<div class="lp-hero">
+  <span class="lp-pill">Scheduling &amp; meeting operations</span>
+  <h1>Share one link. Let people pick a time.</h1>
+  <p class="lead">
     The system handles availability, calendar coordination, confirmations, reminders, changes and follow-up.
   </p>
   <div class="row" style="justify-content:center">
-    <a class="btn btn-primary" href="/signup">Get started free</a>
-    <a class="btn" href="/login">Log in</a>
+    <a class="btn btn-primary" style="min-height:42px;padding:10px 20px" href="/signup">Get started free</a>
+    <a class="btn" style="min-height:42px;padding:10px 20px" href="/login">Log in</a>
   </div>
-  <div class="grid grid-3" style="margin-top:48px;text-align:left">
-    <div class="card"><h3>No double-booking</h3><p class="muted">Atomic holds and calendar conflict checks on every booking.</p></div>
-    <div class="card"><h3>Time-zone correct</h3><p class="muted">Invitees see times in their own zone, including across DST changes.</p></div>
-    <div class="card"><h3>Teams &amp; routing</h3><p class="muted">Round robin, collective events, routing forms, workflows, payments.</p></div>
+  <div class="grid grid-3" style="margin-top:52px">
+    <div class="card lp-feat">
+      <div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>No double-booking</h3>
+      <p class="muted" style="margin:0">Atomic holds and calendar conflict checks on every booking.</p>
+    </div>
+    <div class="card lp-feat">
+      <div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3>Time-zone correct</h3>
+      <p class="muted" style="margin:0">Invitees see times in their own zone, including across DST changes.</p>
+    </div>
+    <div class="card lp-feat">
+      <div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Teams &amp; routing</h3>
+      <p class="muted" style="margin:0">Round robin, collective events, routing forms, workflows, payments.</p>
+    </div>
   </div>
 </div>
 {% endblock %}

@@ -2,7 +2,7 @@
 {% block title %}Scheduled events{% endblock %}
 {% block head %}
 <style>
-  .bk-row { display:grid; grid-template-columns:150px 1fr auto; gap:14px; align-items:center; padding:14px 16px; border-bottom:1px solid var(--border); color:var(--text); }
+  .bk-row { display:grid; grid-template-columns:150px 1fr auto; gap:14px; align-items:center; padding:14px 16px; border-bottom:1px solid var(--border); color:var(--text); font-variant-numeric:tabular-nums; transition:background-color var(--t-fast); }
   .bk-row:hover { background:var(--surface-2); text-decoration:none; }
   .bk-row:last-child { border-bottom:0; }
   .day-head { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; padding:14px 16px 6px; background:var(--surface-2); border-bottom:1px solid var(--border); }
