@@ -4,9 +4,13 @@
 <style>
   .et-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
   .et-card { display:flex; flex-direction:column; gap:10px; }
-  .et-card .et-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:12px; border-top:1px solid var(--border); }
+  .et-card .et-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:10px; border-top:1px solid var(--border); }
   .et-card form { margin:0; }
   .et-card.is-paused { opacity:.78; }
+  dialog.modal { border:1px solid var(--border); border-radius:var(--radius); padding:0; max-width:680px; width:94vw; background:var(--surface); color:var(--text); box-shadow:var(--shadow-lg); }
+  dialog.modal::backdrop { background:rgba(15,18,32,.45); }
+  .modal-body { padding:20px; }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--border); }
   .snippet { position:relative; }
   .snippet pre { margin:6px 0 14px; max-height:160px; }
 </style>
@@ -71,9 +75,9 @@
       <button class="btn btn-sm" type="button" onclick="document.getElementById('embed-{{ e.id }}').showModal()">Embed</button>
       {% if can_edit(e) %}
       <a class="btn btn-sm" href="/app/event-types/{{ e.id }}/edit">Edit</a>
-      <details class="menu-dd" style="position:relative">
+      <details style="position:relative">
         <summary class="btn btn-sm" style="list-style:none">More ▾</summary>
-        <div class="menu-pop">
+        <div class="card" style="position:absolute;z-index:10;right:0;min-width:200px;padding:8px;display:flex;flex-direction:column;gap:6px">
           <form method="post" action="/app/event-types/{{ e.id }}/duplicate">{{ csrf_input(request) }}<button class="btn btn-sm btn-block">Duplicate</button></form>
           {% if has_feature(workspace, 'single_use') and e.status == 'active' %}
           <form method="post" action="/app/event-types/{{ e.id }}/single-use">{{ csrf_input(request) }}<button class="btn btn-sm btn-block">Create single-use link</button></form>

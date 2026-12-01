@@ -32,27 +32,12 @@
     const b = e.target.closest("[data-copy]");
     if (b) {
       e.preventDefault();
-      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(() => {
-        toast("Copied to clipboard");
-        if (b.tagName === "BUTTON" && !b.dataset.copyOrig) {
-          b.dataset.copyOrig = b.textContent;
-          b.textContent = "Copied ✓";
-          setTimeout(() => { if (b.dataset.copyOrig) { b.textContent = b.dataset.copyOrig; delete b.dataset.copyOrig; } }, 1500);
-        }
-      });
+      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(() => toast("Copied to clipboard"));
     }
     const m = e.target.closest("[data-menu-toggle]");
-    if (m) document.querySelector(".sidebar")?.classList.toggle("open");
-    if (e.target.closest(".sidebar-backdrop")) document.querySelector(".sidebar")?.classList.remove("open");
-    document.querySelectorAll("details.menu-dd[open]").forEach((d) => { if (!d.contains(e.target)) d.removeAttribute("open"); });
+    if (m) document.querySelector(".sidebar").classList.toggle("open");
     const c = e.target.closest("[data-confirm]");
     if (c && !confirm(c.getAttribute("data-confirm"))) { e.preventDefault(); e.stopPropagation(); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      document.querySelector(".sidebar")?.classList.remove("open");
-      document.querySelectorAll("details.menu-dd[open]").forEach((d) => d.removeAttribute("open"));
-    }
   });
 
   // Auto-inject CSRF into every POST form lacking it

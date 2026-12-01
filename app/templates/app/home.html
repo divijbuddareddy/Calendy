@@ -2,16 +2,15 @@
 {% block title %}Home{% endblock %}
 {% block head %}
 <style>
-  .up-item { display:flex; gap:12px; align-items:center; padding:10px 8px; margin:0 -8px; border-radius:var(--radius-sm); border-bottom:1px solid var(--border); color:var(--text); transition:background-color var(--t-fast); }
+  .up-item { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); color:var(--text); }
   .up-item:last-child { border-bottom:0; }
   .up-item:hover { text-decoration:none; background:var(--surface-2); }
-  .up-when { min-width:128px; font-weight:700; font-variant-numeric:tabular-nums; font-size:.88rem; }
+  .up-when { min-width:120px; font-weight:700; }
   .notif { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); }
   .notif:last-child { border-bottom:0; }
   .notif.unread strong::before { content:"● "; color:var(--primary); }
-  .et-short { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); }
+  .et-short { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); }
   .et-short:last-child { border-bottom:0; }
-  @media (max-width: 960px) { #home-grid { grid-template-columns: 1fr !important; } }
 </style>
 {% endblock %}
 {% block content %}
